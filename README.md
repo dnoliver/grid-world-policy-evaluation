@@ -1,41 +1,28 @@
-# Programming Assignment
+# Problem
 
-## Instructions
+Consider the following small Gridworld problem.
 
-You can use any programming languages. You may work in a group of two. It’s due is October 30 at the beginning of the
-class.
+| 1   | 2   | 3   | 4   |
+| --- | --- | --- | --- |
+| 5   | 6   | 7   | 8   |
+| 9   | T   | 10  | 11  |
+| 12  | 13  | 14  | 15  |
 
-You have to submit a hardcopy of your program, the results with a detailed explanation including all the selected
-parameters
+All states except the shaded one are non terminal states. This an undiscounted episodic MDP (γ=1) Actions leading out of
+the grid leave state unchanged Reward is −1 until the terminal state is reached There are 8 possible actions for each
+state (north, north east, north west, east, south east, south west, west)
 
-## Problem
+| Action     | Emoji | Movement |
+| ---------- | ----- | -------- |
+| North      | ⬆️    | (-1, 0)  |
+| North-East | ↗️    | (-1, +1) |
+| East       | ➡️    | (0, +1)  |
+| South-East | ↘️    | (+1, +1) |
+| South      | ⬇️    | (+1, 0)  |
+| South-West | ↙️    | (+1, -1) |
+| West       | ⬅️    | (0, -1)  |
+| North-West | ↖️    | (-1, -1) |
 
-Implement a 5 armed bandit problem with greedy and e-greedy action selection algorithms. Compare the results of e-greedy
-action selection method (e=0.4) with the greedy one. Which one works better over 100 time-steps in 200 runs? You can
-choose any distribution/values for your reward function and/or other parameters.
+Agent follows uniform random policy: π(n|·) = π(ne|·), π(nw|·), π(e|·) = π(s|·) π(se|·), π(sw|·), = π(w|·) = 0.125
 
-Section 2.3 of our book is an example for one 10 armed testbed. One way to show the performance of e greedy method vs
-the greedy method is by producing one of the graphs in Figure 2.2. However you may explain/show or compare the
-performance of two approaches in different ways.
-
-The following algorithm is an example for e-greedy action selection in k armed bandit problem (section 2.4).
-
-```latex
-# A simple bandit algorithm
-
-Initialize, for a = 1 to k:
-    Q(a) <- 0
-    N(a) <- 0
-
-Repeat forever:
-
-    A <- | argmax a Q(a) with probability 1 - e (breaking ties randomly)
-         | random action with probability e
-    R <- bandit(A)
-    N(A) <- N(A) + 1
-    Q(A) <- Q(A) + 1/N(A)[R - Q(A)]
-```
-
-## Output
-
-Code, results, and the detailed explanation of your approach.
+\*Evaluate the random policy given above for three iterations (k=1, 2, 3) and improve the policy in each iteration.
